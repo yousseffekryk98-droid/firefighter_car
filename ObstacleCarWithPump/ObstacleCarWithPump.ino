@@ -46,21 +46,6 @@ bool checkFlame() {
   return flameDetected;
 }
 
-// Delay while checking for fire
-bool safeDelay(unsigned long duration) {
-  unsigned long start = millis();
-
-  while (millis() - start < duration) {
-    if (checkFlame()) {
-      return false;
-    }
-
-    delay(10);
-  }
-
-  return true;
-}
-
 // Move forward
 void moveForward() {
   digitalWrite(IN1, LOW);
@@ -125,7 +110,9 @@ float getDistance() {
 float scan(int angle) {
   myservo.write(angle);
 
-  if (!safeDelay(600)) {
+  delay(600);
+
+  if (checkFlame()) {
     return 0;
   }
 
@@ -146,7 +133,8 @@ void avoidObstacle() {
 
   myservo.write(90);
 
-  if (!safeDelay(600)) return;
+  delay(600);
+  if (checkFlame()) return;
 
   // All directions blocked
   if (left > 0 && left <= 30 &&
@@ -157,10 +145,12 @@ void avoidObstacle() {
     reversed = true;
 
     moveBackward();
-    safeDelay(300);
+    delay(300);
 
     stopCar();
-    safeDelay(200);
+    if (checkFlame()) return;
+
+    delay(200);
 
     return;
   }
@@ -180,10 +170,12 @@ void avoidObstacle() {
     turnRight();
   }
 
-  safeDelay(450);
+  delay(450);
 
   stopCar();
-  safeDelay(200);
+  if (checkFlame()) return;
+
+  delay(200);
 }
 
 // Setup
@@ -216,12 +208,11 @@ void setup() {
   myservo.attach(SERVO_PIN);
   myservo.write(90);
 
-  safeDelay(1000);
+  delay(1000);
 }
 
 // Main loop
 void loop() {
-
   // Fire detection
   if (checkFlame()) {
     myservo.write(90);
@@ -252,5 +243,5 @@ void loop() {
     moveForward();
   }
 
-  safeDelay(80);
+  delay(80);
 }
