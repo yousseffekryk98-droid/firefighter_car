@@ -36,3 +36,6 @@ The ESP32 does not power the pump directly. Use the NPN transistor as a low-side
 The pump supply voltage must match the pump rating. Do not connect the pump directly to GPIO 27. A flyback diode across a DC pump is strongly recommended: diode cathode/striped side to pump positive, anode to pump negative.
 
 The code turns GPIO 27 HIGH when the flame sensor reading is less than or equal to 1000, which activates the pump and buzzer and stops the car.
+
+<img width="900" height="1600" alt="image" src="https://github.com/user-attachments/assets/eee80d38-e8af-4c44-b630-74cdacf29d27" />
+
